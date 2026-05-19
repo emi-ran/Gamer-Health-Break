@@ -1,55 +1,57 @@
-# Oyuncu Sağlık Molası (Gamer Health Break) 🎮❤️
+[🇺🇸 Read in English](README.md) | [🇹🇷 Türkçe Olarak Oku](README_TR.md)
 
-Uzun oyun seanslarında gözlerinizi, duruşunuzu, eklemlerinizi ve genel sağlığınızı korumanıza yardımcı olmak için tasarlanmış, **Windows uyumlu modern bir sağlık asistanı**.
+# Gamer Health Break 🎮❤️
 
-Bu uygulama, oyun keyfinizi bölmeden ve odağınızı bozmadan sizi sağlıklı mola alışkanlıklarına teşvik eder.
+A **modern Windows health assistant** designed to help protect your eyes, posture, joints, and overall well-being during long gaming sessions.
 
----
-
-## 🌟 Öne Çıkan Özellikler
-
-*   **Oyun Dostu Arayüz (HUD):** Oyunları simge durumuna küçültmez, odağı çalmaz ve tıklamaları engellemez.
-*   **Geri Sayım Göstergesi:** Sürenizin bitmesine son 10 saniye kala sağ üst köşede beliren yarı şeffaf ve şık bir geri sayım göstergesi sunar. Süre dolduğunda mola başlatılana veya ertelenene kadar gösterge kırmızı renkte kalarak sizi uyarır.
-*   **İkili Sağlık Önerileri:** Molaya girdiğinizde her zaman yapılması gereken ana öneri (**"En az 6 metre uzağa bakın ve evde dolanın"**) ile birlikte rastgele seçilen 12 farklı ek sağlık önerisinden (göz, sırt, nefes, bilek egzersizleri vb.) biri aynı anda gösterilir.
-*   **Kişiselleştirilebilir Süreler:** Önceden tanımlanmış sürelerin yanı sıra **Özel (Custom)** seçeneğiyle kendi oyun ve mola sürelerinizi dakika ve saniye bazında ayarlayabilirsiniz.
-*   **Erteleme (Snooze) Desteği:** Kritik bir maçın ortasındaysanız molayı tek tıkla erteleyebilirsiniz.
-*   **Çift Dil Desteği:** Türkçe ve İngilizce dillerini tam olarak destekler, sistem tepsisi (system tray) dahil tüm arayüz dinamik olarak yerelleşir.
-*   **Sesli ve Balon Bildirimler:** Oyun esnasında dikkatinizi çekecek kısa ses efektleri ve yerel Windows bildirimleri gönderir.
+This application gently encourages healthy break habits without interrupting your gameplay or stealing focus.
 
 ---
 
-## 🚀 Nasıl Başlatılır?
+## 🌟 Key Features
 
-### Gereksinimler
+*   **HUD Game Friendly:** Never minimizes games, never steals focus, and does not block clicks/input by default.
+*   **Countdown Overlay:** A transparent, sleek HUD countdown overlay appears in the top-right corner during the last 10 seconds of play. If the timer runs out, it turns solid red and stays on screen until you start a break or snooze.
+*   **Dual Health Recommendations:** When a break starts, the screen prominently displays the primary guideline (**"Look at least 6 meters (20 feet) away and walk around the house"**) alongside one of 12 randomly selected additional wellness tips (eye, back, neck, breathing exercises, etc.).
+*   **Custom Durations:** Adjust play and break durations to your exact liking (minutes and seconds) using the **Custom** input settings.
+*   **Snooze Support:** Click the snooze button inside notifications/toasts to delay a break if you are in the middle of a critical match.
+*   **Dynamic Localization:** Full English and Turkish language support across all panels, settings, and the system tray context menu.
+*   **Audio & Native Alerts:** Play short audio warning chimes and trigger native Windows balloon tip notifications when a break is due.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
 *   Windows 10 / 11
-*   .NET 10.0 Çalışma Zamanı (Runtime)
+*   .NET 10.0 Runtime
 
-### Çalıştırma Adımları
-1.  Uygulama klasörünü açın.
-2.  `twenty.exe` (veya `dotnet run` komutuyla geliştirici modunda) dosyasını çalıştırın.
-3.  Uygulama başladığında sistem tepsisinde (sağ altta) çalışmaya başlayacaktır.
-
----
-
-## ⚙️ Arayüz ve Kullanım
-
-### 1. Panel (Dashboard)
-*   **OYUNDA:** Oyun sürenizin geri sayımını ve ilerleme halkasını gösterir.
-*   **MOLADA:** Mola süresini ve güncel egzersiz tavsiyelerini gösterir.
-*   **Duraklat / Başlat:** İstediğiniz zaman sayacı durdurup devam ettirebilirsiniz.
-
-### 2. Ayarlar (Settings)
-*   **Oyun ve Mola Süresi:** İster hazır şablonları seçin, ister kendi özel sürelerinizi girin.
-*   **Ses & Ön Uyarı:** Sesli bildirimleri ve ön uyarı ekranlarını tercihinize göre açıp kapatabilirsiniz.
-*   **Dil Seçimi:** Türkçe veya İngilizce dilleri arasında anında geçiş yapabilirsiniz.
+### How to Run
+1.  Open the application folder.
+2.  Launch `twenty.exe` (or use `dotnet run` in developer mode).
+3.  The application will run quietly in the system tray (bottom-right corner).
 
 ---
 
-## 🩺 Neden Oyuncu Sağlık Molası?
+## ⚙️ How It Works
 
-Uzun süre ekrana bakmak ve hareketsiz kalmak bilgisayar başında çalışanlar ve oyuncular için şu riskleri beraberinde getirir:
-*   **Dijital Göz Yorgunluğu:** 20-20-20 kuralı (her 20 dakikada bir 20 saniye boyunca 20 fit/6 metre uzağa bakmak) göz kaslarını dinlendirir.
-*   **Duruş Bozuklukları:** Kısa molalarda yapılacak sırt, omuz ve boyun esnetmeleri omurga sağlığınızı korur.
-*   **Dehidrasyon:** Uygulamanın su içme hatırlatıcıları metabolizmanızı canlı tutar.
+### 1. Dashboard View
+*   **IN GAME:** Tracks remaining gaming time with a visual progress circle.
+*   **IN BREAK:** Shows active break timer and health instructions.
+*   **Pause / Start:** Start or pause the countdown timers manually at any time.
 
-*Bu uygulama tıbbi bir tedavi veya teşhis aracı değildir; genel yaşam kalitenizi artırmak için tasarlanmış bir wellness asistanıdır.*
+### 2. Settings View
+*   **Play & Break Duration:** Select a predefined interval or input custom values.
+*   **Sound & Pre-warning:** Enable or disable audible reminders and HUD pre-warnings.
+*   **Language Selection:** Seamlessly toggle between English and Turkish.
+
+---
+
+## 🩺 Why Use Gamer Health Break?
+
+Remaining sedentary and looking at displays for long periods poses risks:
+*   **Digital Eye Strain:** The 20-20-20 rule (looking 20 feet/6 meters away for 20 seconds every 20 minutes) relaxes eye focus muscles.
+*   **Postural Stress:** Quick neck, shoulder, and back stretches during breaks help protect spinal health.
+*   **Hydration:** Periodic reminders to drink water keep your metabolism active.
+
+*This application is not a medical device or treatment and is intended solely as a wellness assistant to improve screen-time quality.*
