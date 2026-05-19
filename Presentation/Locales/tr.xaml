@@ -1,0 +1,72 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="app_title">Oyuncu Sağlık Molası</sys:String>
+    <sys:String x:Key="tray_show">Paneli Göster</sys:String>
+    <sys:String x:Key="tray_exit">Çıkış</sys:String>
+    <sys:String x:Key="status_play">OYUNDA</sys:String>
+    <sys:String x:Key="status_break">MOLADA</sys:String>
+    <sys:String x:Key="status_paused">DURAKLATILDI</sys:String>
+    <sys:String x:Key="status_snoozed">ERTELENDİ</sys:String>
+
+    <sys:String x:Key="btn_start">Başlat</sys:String>
+    <sys:String x:Key="btn_resume">Devam Et</sys:String>
+    <sys:String x:Key="btn_pause">Duraklat</sys:String>
+    <sys:String x:Key="btn_reset">Sıfırla</sys:String>
+    <sys:String x:Key="btn_break_now">Mola Ver</sys:String>
+    <sys:String x:Key="btn_skip">Geç</sys:String>
+    <sys:String x:Key="btn_done">Tamam</sys:String>
+    <sys:String x:Key="btn_settings">Ayarlar</sys:String>
+    <sys:String x:Key="btn_back">Geri</sys:String>
+
+    <sys:String x:Key="settings_title">Ayarlar</sys:String>
+    <sys:String x:Key="settings_play_duration">Oyun Süresi</sys:String>
+    <sys:String x:Key="settings_break_duration">Mola Süresi</sys:String>
+    <sys:String x:Key="settings_prewarning">Sessiz Ön Uyarı</sys:String>
+    <sys:String x:Key="settings_sound_enabled">Sesli Uyarı</sys:String>
+    <sys:String x:Key="settings_locale">Dil</sys:String>
+
+    <sys:String x:Key="desc_play_duration">Molalar arasındaki oyun süresi.</sys:String>
+    <sys:String x:Key="desc_break_duration">Sağlık molalarının uzunluğu.</sys:String>
+    <sys:String x:Key="desc_prewarning">Moladan 1 dakika önce sessiz uyarı göster.</sys:String>
+    <sys:String x:Key="desc_sound_enabled">Mola zamanı geldiğinde hafif bir zil sesi çal.</sys:String>
+    <sys:String x:Key="desc_locale">Arayüz dilini değiştir.</sys:String>
+
+    <sys:String x:Key="prewarning_alert">Mola 1 dakika içinde başlıyor!</sys:String>
+    <sys:String x:Key="toast_title">Mola Zamanı!</sys:String>
+    <sys:String x:Key="toast_desc">Sağlık molası verme zamanı geldi.</sys:String>
+    <sys:String x:Key="toast_action">Molayı Başlat</sys:String>
+
+    <sys:String x:Key="main_prompt">🚶 En az 6 metre uzağa bakın ve evde dolanın.</sys:String>
+    <sys:String x:Key="label_additional_tip">Ek Öneri:</sys:String>
+
+    <sys:String x:Key="prompt_eye">👁️ Göz yorgunluğunu azaltmak için gözlerinizi dinlendirin.</sys:String>
+    <sys:String x:Key="prompt_posture">🧘 Dik oturun, omuzlarınızı gevşetin ve omurganızı hizalayın.</sys:String>
+    <sys:String x:Key="prompt_wrist">✋ Bileklerinizi yavaşça döndürün ve parmaklarınızı esnetin.</sys:String>
+    <sys:String x:Key="prompt_hydration">💧 Vücudunuzu zinde tutmak için bir yudum su için.</sys:String>
+    <sys:String x:Key="prompt_neck">🦒 Boyun kaslarınızı gevşetmek için başınızı yavaşça iki yana eğin.</sys:String>
+    <sys:String x:Key="prompt_shoulders">💪 Omuzlarınızı birkaç kez arkaya ve öne doğru yuvarlayın.</sys:String>
+    <sys:String x:Key="prompt_back">🎒 Sırtınızı esnetmek için geriye doğru hafifçe bükülün.</sys:String>
+    <sys:String x:Key="prompt_fingers">🖐️ Parmaklarınızı tek tek kapatıp açarak el kaslarınızı rahatlatın.</sys:String>
+    <sys:String x:Key="prompt_breath">💨 4 saniye nefes alın, 4 saniye tutun ve yavaşça verin.</sys:String>
+    <sys:String x:Key="prompt_walk">🚶 Odada birkaç adım atarak kan dolaşımınızı hızlandırın.</sys:String>
+    <sys:String x:Key="prompt_stand">🧍 Ayağa kalkın ve tüm vücudunuzu yukarı doğru esnetin.</sys:String>
+    <sys:String x:Key="prompt_ankles">🦶 Ayak bileklerinizi dairesel hareketlerle döndürün.</sys:String>
+
+    <!-- Custom & Dynamic Durations -->
+    <sys:String x:Key="duration_20m">20 Dk</sys:String>
+    <sys:String x:Key="duration_25m">25 Dk</sys:String>
+    <sys:String x:Key="duration_30m">30 Dk</sys:String>
+    <sys:String x:Key="duration_35m">35 Dk</sys:String>
+    <sys:String x:Key="duration_40m">40 Dk</sys:String>
+    
+    <sys:String x:Key="duration_20s">20 Sn</sys:String>
+    <sys:String x:Key="duration_60s">60 Sn</sys:String>
+    <sys:String x:Key="duration_180s">180 Sn</sys:String>
+    
+    <sys:String x:Key="custom_duration">Özel...</sys:String>
+    <sys:String x:Key="custom_play_label">Özel Oyun Süresi</sys:String>
+    <sys:String x:Key="custom_break_label">Özel Mola Süresi</sys:String>
+    <sys:String x:Key="label_min">dk</sys:String>
+    <sys:String x:Key="label_sec">sn</sys:String>
+</ResourceDictionary>

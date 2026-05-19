@@ -1,0 +1,17 @@
+# Build folders
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / Visual Studio Code
+.vs/
+*.user
+*.suo
+*.sln.docstates
+.vscode/
+
+# Rider / IntelliJ
+.idea/
+
+# OS specific files
+.DS_Store
+Thumbs.db

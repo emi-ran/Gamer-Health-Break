@@ -1,0 +1,448 @@
+<Window x:Class="twenty.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gamer Health Break" Height="520" Width="400"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    
+    <Window.Resources>
+        <!-- Style for Custom Modern Button -->
+        <Style x:Key="ModernBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1F2232" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="15,10" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2E334D" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#151722" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style for Custom Primary Neon Button -->
+        <Style x:Key="NeonPrimaryBtn" TargetType="Button" BasedOn="{StaticResource ModernBtn}">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#00F0FF" Offset="0" />
+                        <GradientStop Color="#3B82F6" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="#0D0E15" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="8" Background="{TemplateBinding Background}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#00F0FF" BlurRadius="8" ShadowDepth="0" Opacity="0.4" />
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.75" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style for Settings Combo Box -->
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Style.Resources>
+                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#3B82F6" />
+                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="White" />
+                <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#1A1C29" />
+                <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#1A1C29" />
+            </Style.Resources>
+            <Setter Property="Background" Value="#1A1C29" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#333750" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Width" Value="120" />
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Background" Value="#1A1C29" />
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="Padding" Value="8,6" />
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#2E334D" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#3B82F6" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid Name="MainGrid" SnapsToDevicePixels="true">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="ComboBoxButton" />
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Toggle Button (background & dropdown arrow) -->
+                            <ToggleButton Name="ToggleButton" 
+                                          Grid.ColumnSpan="2" 
+                                          Background="{TemplateBinding Background}"
+                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          ClickMode="Press"
+                                          Focusable="false"
+                                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Name="Border" 
+                                                CornerRadius="6" 
+                                                Background="{TemplateBinding Background}" 
+                                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                                BorderThickness="{TemplateBinding BorderThickness}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="30" />
+                                                </Grid.ColumnDefinitions>
+                                                <Path Name="Arrow" 
+                                                      Grid.Column="1" 
+                                                      Fill="White" 
+                                                      HorizontalAlignment="Center" 
+                                                      VerticalAlignment="Center" 
+                                                      Data="M 0 0 L 4 4 L 8 0 Z" />
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="true">
+                                                <Setter TargetName="Border" Property="Background" Value="#25283B" />
+                                                <Setter TargetName="Border" Property="BorderBrush" Value="#00F0FF" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="true">
+                                                <Setter TargetName="Border" Property="Background" Value="#151722" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <!-- Selected Content Display Area -->
+                            <ContentPresenter Name="ContentSite" 
+                                              IsHitTestVisible="false" 
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                              Margin="10,3,30,3"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left" />
+
+                            <!-- Popup displaying dropdown items -->
+                            <Popup Name="Popup" 
+                                   Placement="Bottom" 
+                                   IsOpen="{TemplateBinding IsDropDownOpen}" 
+                                   AllowsTransparency="true" 
+                                   Focusable="false" 
+                                   PopupAnimation="Slide">
+                                <Grid Name="DropDown" 
+                                      SnapsToDevicePixels="true" 
+                                      MinWidth="{TemplateBinding ActualWidth}" 
+                                      MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <Border Name="DropDownBorder" 
+                                            Background="#1A1C29" 
+                                            BorderBrush="#333750" 
+                                            BorderThickness="1.5" 
+                                            CornerRadius="6" 
+                                            Margin="0,2,0,0">
+                                        <ScrollViewer SnapsToDevicePixels="true">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="HasItems" Value="false">
+                                <Setter TargetName="DropDownBorder" Property="Height" Value="95" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Foreground" Value="#555555" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Main Card Border -->
+        <Border CornerRadius="16" Background="#12131C" BorderBrush="#2A2C3F" BorderThickness="1.5">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="25" ShadowDepth="0" Opacity="0.5" />
+            </Border.Effect>
+            
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="45" /> <!-- Custom Title Bar -->
+                    <RowDefinition Height="1*" />  <!-- Main View Area -->
+                </Grid.RowDefinitions>
+
+                <!-- Custom Title Bar -->
+                <Grid Grid.Row="0" Background="#1A1C29" Margin="1.5,1.5,1.5,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="100" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Orientation="Horizontal" Grid.Column="0" Margin="15,0,0,0" VerticalAlignment="Center">
+                        <Image Source="app.ico" Width="18" Height="18" Margin="0,0,8,0" />
+                        <TextBlock Text="{DynamicResource app_title}" Foreground="White" FontWeight="Bold" FontSize="13" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Button Content="–" Background="Transparent" Foreground="#80FFFFFF" BorderThickness="0" FontSize="18" Width="30" Height="30" Click="BtnMinimize_Click" Focusable="False" />
+                        <Button Content="✕" Background="Transparent" Foreground="#80FFFFFF" BorderThickness="0" FontSize="14" Width="30" Height="30" Click="BtnClose_Click" Focusable="False" Margin="5,0,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Main Content Area -->
+                <Grid Grid.Row="1" Margin="20">
+                    
+                    <!-- 1. DASHBOARD VIEW -->
+                    <Grid x:Name="DashboardView" Visibility="Visible">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" /> <!-- Pre-warning Alert Banner -->
+                            <RowDefinition Height="1*" />  <!-- Circular/Glow Timer Panel -->
+                            <RowDefinition Height="Auto" /> <!-- Break Instruction Panel -->
+                            <RowDefinition Height="Auto" /> <!-- Action Control Panel -->
+                        </Grid.RowDefinitions>
+
+                        <!-- Pre-warning Banner -->
+                        <Border x:Name="PrewarningBanner" Grid.Row="0" Background="#33D946EF" BorderBrush="#80D946EF" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,15" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="8" Height="8" Fill="#D946EF" Margin="0,0,8,0">
+                                    <Ellipse.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1.0" To="0.2" Duration="0:0:0.8" AutoReverse="True" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Ellipse.Triggers>
+                                </Ellipse>
+                                <TextBlock Text="{DynamicResource prewarning_alert}" Foreground="#D946EF" FontWeight="SemiBold" FontSize="11" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Timer Circular & Status Panel -->
+                        <Grid Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <!-- Circular Ring (Custom Vector Path) -->
+                            <Grid Width="200" Height="200">
+                                <!-- Background Track Ring -->
+                                <Ellipse Stroke="#1A1C29" StrokeThickness="10" Width="180" Height="180" />
+                                
+                                <!-- Progress Indicator Ring -->
+                                <Ellipse Name="ProgressRing" Stroke="#00F0FF" StrokeThickness="10" Width="180" Height="180" StrokeDashArray="565.4" StrokeDashOffset="0" RenderTransformOrigin="0.5,0.5">
+                                    <Ellipse.RenderTransform>
+                                        <RotateTransform Angle="-90" />
+                                    </Ellipse.RenderTransform>
+                                </Ellipse>
+
+                                <!-- Text Display Inside Ring -->
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Name="TimeDisplay" Text="00:00" Foreground="White" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" FontFamily="Segoe UI" />
+                                    <TextBlock Name="StatusDisplay" Text="PAUSED" Foreground="#80FFFFFF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+
+                        <!-- Break Instruction Prompt -->
+                        <Border x:Name="BreakPromptBorder" Grid.Row="2" Background="#1A1C29" BorderBrush="#333750" BorderThickness="1.5" CornerRadius="10" Padding="15,12" Margin="0,15" Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock Name="MainPromptText" Text="{DynamicResource main_prompt}" Foreground="White" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" LineHeight="18" Margin="0,0,0,6" />
+                                <Border Height="1" Background="#333750" HorizontalAlignment="Stretch" Margin="0,4" />
+                                <TextBlock Name="BreakPromptText" Text="Take a deep breath and relax." Foreground="#A0A5C0" FontSize="11" TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" LineHeight="16" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Action Control Buttons -->
+                        <Grid Grid.Row="3" Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Button Name="BtnPlayPause" Grid.Column="0" Content="{DynamicResource btn_start}" Style="{StaticResource NeonPrimaryBtn}" Click="BtnPlayPause_Click" Margin="0,0,5,0" />
+                            <Button Name="BtnReset" Grid.Column="1" Content="{DynamicResource btn_reset}" Style="{StaticResource ModernBtn}" Click="BtnReset_Click" Margin="5,0,5,0" />
+                            <Button Name="BtnBreakNow" Grid.Column="2" Content="{DynamicResource btn_break_now}" Style="{StaticResource ModernBtn}" Click="BtnBreakNow_Click" Margin="5,0,0,0" />
+                            
+                            <!-- Break Mode Controls -->
+                            <Button Name="BtnDone" Grid.Column="0" Grid.ColumnSpan="3" Content="{DynamicResource btn_done}" Style="{StaticResource NeonPrimaryBtn}" Click="BtnDone_Click" Margin="0" Visibility="Collapsed" />
+                        </Grid>
+                        
+                        <!-- Settings gear overlay button in dashboard -->
+                        <Button Style="{StaticResource ModernBtn}" Background="Transparent" Padding="5" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnSettings_Click" Focusable="False">
+                            <TextBlock Text="⚙️" FontSize="16" Foreground="White" />
+                        </Button>
+                    </Grid>
+
+                    <!-- 2. SETTINGS VIEW -->
+                    <Grid x:Name="SettingsView" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="1*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="{DynamicResource settings_title}" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" />
+
+                        <!-- Scrollable list of settings -->
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="0,0,10,0">
+                                
+                                <!-- Play Duration Setting -->
+                                <Grid Margin="0,5">
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,140,0">
+                                        <TextBlock Text="{DynamicResource settings_play_duration}" Foreground="White" FontWeight="SemiBold" FontSize="13" />
+                                        <TextBlock Text="{DynamicResource desc_play_duration}" Foreground="#80FFFFFF" FontSize="11" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    
+                                    <ComboBox Name="ComboPlayDuration" Style="{StaticResource ModernComboBox}" SelectionChanged="SettingsChanged" HorizontalAlignment="Right" Width="130" VerticalAlignment="Center">
+                                        <ComboBoxItem Content="{DynamicResource duration_20m}" Tag="20.0" />
+                                        <ComboBoxItem Content="{DynamicResource duration_25m}" Tag="25.0" />
+                                        <ComboBoxItem Content="{DynamicResource duration_30m}" Tag="30.0" />
+                                        <ComboBoxItem Content="{DynamicResource duration_35m}" Tag="35.0" />
+                                        <ComboBoxItem Content="{DynamicResource duration_40m}" Tag="40.0" />
+                                        <ComboBoxItem Content="{DynamicResource custom_duration}" Tag="custom" />
+                                    </ComboBox>
+                                    
+                                    <StackPanel Name="PanelCustomPlay" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed">
+                                        <TextBox Name="TxtCustomPlayMin" Width="30" Text="20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#1A1C29" Foreground="White" BorderBrush="#333750" BorderThickness="1.5" Height="26" TextChanged="CustomPlayDuration_TextChanged" />
+                                        <TextBlock Text="{DynamicResource label_min}" Foreground="#80FFFFFF" FontSize="11" VerticalAlignment="Center" Margin="3,0,6,0" />
+                                        <TextBox Name="TxtCustomPlaySec" Width="30" Text="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#1A1C29" Foreground="White" BorderBrush="#333750" BorderThickness="1.5" Height="26" TextChanged="CustomPlayDuration_TextChanged" />
+                                        <TextBlock Text="{DynamicResource label_sec}" Foreground="#80FFFFFF" FontSize="11" VerticalAlignment="Center" Margin="3,0,6,0" />
+                                        <Button Content="✕" Style="{StaticResource ModernBtn}" Padding="6,2" FontSize="10" Click="BtnCancelCustomPlay_Click" Height="26" Width="24" Background="#1F2232" Foreground="#80FFFFFF" BorderThickness="0" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Separator Background="#20FFFFFF" Margin="0,4" />
+
+                                <!-- Break Duration Setting -->
+                                <Grid Margin="0,5">
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,140,0">
+                                        <TextBlock Text="{DynamicResource settings_break_duration}" Foreground="White" FontWeight="SemiBold" FontSize="13" />
+                                        <TextBlock Text="{DynamicResource desc_break_duration}" Foreground="#80FFFFFF" FontSize="11" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    
+                                    <ComboBox Name="ComboBreakDuration" Style="{StaticResource ModernComboBox}" SelectionChanged="SettingsChanged" HorizontalAlignment="Right" Width="130" VerticalAlignment="Center">
+                                        <ComboBoxItem Content="{DynamicResource duration_20s}" Tag="20" />
+                                        <ComboBoxItem Content="{DynamicResource duration_60s}" Tag="60" />
+                                        <ComboBoxItem Content="{DynamicResource duration_180s}" Tag="180" />
+                                        <ComboBoxItem Content="{DynamicResource custom_duration}" Tag="custom" />
+                                    </ComboBox>
+                                    
+                                    <StackPanel Name="PanelCustomBreak" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed">
+                                        <TextBox Name="TxtCustomBreakMin" Width="30" Text="1" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#1A1C29" Foreground="White" BorderBrush="#333750" BorderThickness="1.5" Height="26" TextChanged="CustomBreakDuration_TextChanged" />
+                                        <TextBlock Text="{DynamicResource label_min}" Foreground="#80FFFFFF" FontSize="11" VerticalAlignment="Center" Margin="3,0,6,0" />
+                                        <TextBox Name="TxtCustomBreakSec" Width="30" Text="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#1A1C29" Foreground="White" BorderBrush="#333750" BorderThickness="1.5" Height="26" TextChanged="CustomBreakDuration_TextChanged" />
+                                        <TextBlock Text="{DynamicResource label_sec}" Foreground="#80FFFFFF" FontSize="11" VerticalAlignment="Center" Margin="3,0,6,0" />
+                                        <Button Content="✕" Style="{StaticResource ModernBtn}" Padding="6,2" FontSize="10" Click="BtnCancelCustomBreak_Click" Height="26" Width="24" Background="#1F2232" Foreground="#80FFFFFF" BorderThickness="0" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Separator Background="#20FFFFFF" Margin="0,4" />
+
+                                <!-- Prewarning Toggle Setting -->
+                                <Grid Margin="0,5">
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,50,0">
+                                        <TextBlock Text="{DynamicResource settings_prewarning}" Foreground="White" FontWeight="SemiBold" FontSize="13" />
+                                        <TextBlock Text="{DynamicResource desc_prewarning}" Foreground="#80FFFFFF" FontSize="11" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox Name="CheckPrewarning" HorizontalAlignment="Right" VerticalAlignment="Center" Click="SettingsChanged" />
+                                </Grid>
+
+                                <Separator Background="#20FFFFFF" Margin="0,4" />
+
+                                <!-- Sound Chime Toggle Setting -->
+                                <Grid Margin="0,5">
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,50,0">
+                                        <TextBlock Text="{DynamicResource settings_sound_enabled}" Foreground="White" FontWeight="SemiBold" FontSize="13" />
+                                        <TextBlock Text="{DynamicResource desc_sound_enabled}" Foreground="#80FFFFFF" FontSize="11" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <CheckBox Name="CheckSoundEnabled" HorizontalAlignment="Right" VerticalAlignment="Center" Click="SettingsChanged" />
+                                </Grid>
+
+                                <Separator Background="#20FFFFFF" Margin="0,4" />
+
+                                <!-- Locale/Language Setting -->
+                                <Grid Margin="0,5">
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,140,0">
+                                        <TextBlock Text="{DynamicResource settings_locale}" Foreground="White" FontWeight="SemiBold" FontSize="13" />
+                                        <TextBlock Text="{DynamicResource desc_locale}" Foreground="#80FFFFFF" FontSize="11" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <ComboBox Name="ComboLocale" Style="{StaticResource ModernComboBox}" SelectionChanged="SettingsChanged" HorizontalAlignment="Right" Width="130" VerticalAlignment="Center">
+                                        <ComboBoxItem Content="English" Tag="en" />
+                                        <ComboBoxItem Content="Türkçe" Tag="tr" />
+                                    </ComboBox>
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Back Button -->
+                        <Button Grid.Row="2" Content="{DynamicResource btn_back}" Style="{StaticResource ModernBtn}" HorizontalAlignment="Left" Click="BtnDashboard_Click" Margin="0,15,0,0" Width="100" />
+                    </Grid>
+
+                    <!-- gamer-toast overlay notification directly in MainWindow -->
+                    <Border Name="GamerToast" Grid.Row="1" Grid.RowSpan="3" Background="#F21A1C29" BorderBrush="#8000F0FF" BorderThickness="1.5" CornerRadius="12" Padding="20,15" VerticalAlignment="Bottom" Margin="0,0,0,45" Visibility="Collapsed">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#00F0FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3" />
+                        </Border.Effect>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0">
+                                <TextBlock Text="{DynamicResource toast_title}" Foreground="#00F0FF" FontWeight="Bold" FontSize="14" />
+                                <TextBlock Text="{DynamicResource toast_desc}" Foreground="White" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="{DynamicResource toast_action}" Style="{StaticResource NeonPrimaryBtn}" Padding="10,6" Click="BtnStartBreak_Click" />
+                                <Button Content="⏰" Style="{StaticResource ModernBtn}" Padding="8" Click="BtnSnooze_Click" Margin="8,0,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
