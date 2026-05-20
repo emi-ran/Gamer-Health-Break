@@ -19,7 +19,6 @@ namespace twenty
 
         private readonly string[] _prompts = new[]
         {
-            "prompt_eye",
             "prompt_posture",
             "prompt_wrist",
             "prompt_hydration",
@@ -32,7 +31,7 @@ namespace twenty
             "prompt_stand",
             "prompt_ankles"
         };
-        private string _currentPromptKey = "prompt_eye";
+        private string _currentPromptKey = "prompt_posture";
 
         public MainWindow()
         {
