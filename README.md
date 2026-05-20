@@ -17,6 +17,16 @@ This application gently encourages healthy break habits without interrupting you
 *   **Snooze Support:** Click the snooze button inside notifications/toasts to delay a break if you are in the middle of a critical match.
 *   **Dynamic Localization:** Full English and Turkish language support across all panels, settings, and the system tray context menu.
 *   **Audio & Native Alerts:** Play short audio warning chimes and trigger native Windows balloon tip notifications when a break is due.
+---
+
+## 📸 Screenshots
+
+| Dashboard | In Break | Settings |
+| :---: | :---: | :---: |
+| ![Dashboard](assets/dashboard-en.png) | ![In Break](assets/inbreak-en.png) | ![Settings](assets/settings-en.png) |
+
+### HUD Warning / Notification
+![HUD Notification](assets/inbreak-notification-en.png)
 
 ---
 

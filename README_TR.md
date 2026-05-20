@@ -17,6 +17,16 @@ Bu uygulama, oyun keyfinizi bölmeden ve odağınızı bozmadan sizi sağlıklı
 *   **Erteleme (Snooze) Desteği:** Kritik bir maçın ortasındaysanız molayı tek tıkla erteleyebilirsiniz.
 *   **Çift Dil Desteği:** Türkçe ve İngilizce dillerini tam olarak destekler, sistem tepsisi (system tray) dahil tüm arayüz dinamik olarak yerelleşir.
 *   **Sesli ve Balon Bildirimler:** Oyun esnasında dikkatinizi çekecek kısa ses efektleri ve yerel Windows bildirimleri gönderir.
+---
+
+## 📸 Ekran Görüntüleri
+
+| Panel (Dashboard) | Mola Ekranı (In Break) | Ayarlar (Settings) |
+| :---: | :---: | :---: |
+| ![Panel](assets/dashboard-en.png) | ![Mola](assets/inbreak-en.png) | ![Ayarlar](assets/settings-en.png) |
+
+### Geri Sayım HUD Uyarısı / Bildirim
+![HUD Bildirimi](assets/inbreak-notification-en.png)
 
 ---
 
