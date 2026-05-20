@@ -46,9 +46,9 @@ namespace twenty
             try
             {
                 // Extract icon directly from the compiled executable
-                string exePath = Assembly.GetExecutingAssembly().Location;
+                string? exePath = Environment.ProcessPath;
                 // Assembly location might be dll in .NET Core/10, check for .exe
-                if (exePath.EndsWith(".dll"))
+                if (!string.IsNullOrEmpty(exePath) && exePath.EndsWith(".dll"))
                 {
                     string possibleExe = exePath.Substring(0, exePath.Length - 4) + ".exe";
                     if (System.IO.File.Exists(possibleExe))
@@ -57,7 +57,11 @@ namespace twenty
                     }
                 }
                 
-                var icon = Icon.ExtractAssociatedIcon(exePath);
+                Icon? icon = null;
+                if (!string.IsNullOrEmpty(exePath))
+                {
+                    icon = Icon.ExtractAssociatedIcon(exePath);
+                }
                 _notifyIcon.Icon = icon ?? SystemIcons.Application;
             }
             catch

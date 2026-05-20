@@ -11,5 +11,6 @@ namespace twenty.Models
         public string Locale { get; set; } = "en";
         public double SnoozeDurationMinutes { get; set; } = 5.0;
         public int MaxSnoozes { get; set; } = 3;
+        public bool FirstTimeCloseWarningShown { get; set; } = false;
     }
 }

@@ -4,6 +4,8 @@
     <sys:String x:Key="app_title">Oyuncu Sağlık Molası</sys:String>
     <sys:String x:Key="tray_show">Paneli Göster</sys:String>
     <sys:String x:Key="tray_exit">Çıkış</sys:String>
+    <sys:String x:Key="close_warning_title">Oyuncu Sağlık Molası</sys:String>
+    <sys:String x:Key="close_warning_message">Uygulama sistem tepsisine gizlendi. Tamamen kapatmak için simgeye sağ tıklayıp Çıkış seçeneğini kullanabilirsiniz.</sys:String>
     <sys:String x:Key="status_play">OYUNDA</sys:String>
     <sys:String x:Key="status_break">MOLADA</sys:String>
     <sys:String x:Key="status_paused">DURAKLATILDI</sys:String>

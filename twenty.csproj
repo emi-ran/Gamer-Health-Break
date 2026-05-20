@@ -8,6 +8,12 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>Emirhan Cetinkaya</Authors>
+    <Company>Emirhan Cetinkaya</Company>
+    <Product>Gamer Health Break</Product>
+    <Description>Modern Windows health assistant for gamers.</Description>
+    <Copyright>Copyright © 2026 Emirhan Cetinkaya</Copyright>
   </PropertyGroup>
 
 </Project>

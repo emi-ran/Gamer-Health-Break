@@ -4,6 +4,8 @@
     <sys:String x:Key="app_title">Gamer Health Break</sys:String>
     <sys:String x:Key="tray_show">Show Dashboard</sys:String>
     <sys:String x:Key="tray_exit">Exit</sys:String>
+    <sys:String x:Key="close_warning_title">Gamer Health Break</sys:String>
+    <sys:String x:Key="close_warning_message">The application has been minimized to the system tray. Right-click the tray icon to exit.</sys:String>
     <sys:String x:Key="status_play">IN GAME</sys:String>
     <sys:String x:Key="status_break">IN BREAK</sys:String>
     <sys:String x:Key="status_paused">PAUSED</sys:String>
