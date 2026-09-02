@@ -16,6 +16,9 @@ namespace twenty
         private NotifyIcon? _notifyIcon;
         private MainWindow? _mainWindow;
         private ToolStripMenuItem? _showItem;
+        private ToolStripMenuItem? _playPauseItem;
+        private ToolStripMenuItem? _snoozeItem;
+        private ToolStripMenuItem? _breakNowItem;
         private ToolStripMenuItem? _exitItem;
 
         protected override void OnStartup(StartupEventArgs e)
@@ -45,9 +48,7 @@ namespace twenty
             
             try
             {
-                // Extract icon directly from the compiled executable
                 string? exePath = Environment.ProcessPath;
-                // Assembly location might be dll in .NET Core/10, check for .exe
                 if (!string.IsNullOrEmpty(exePath) && exePath.EndsWith(".dll"))
                 {
                     string possibleExe = exePath.Substring(0, exePath.Length - 4) + ".exe";
@@ -70,11 +71,18 @@ namespace twenty
             }
 
             _showItem = new ToolStripMenuItem("Show Dashboard", null, (s, e) => ShowMainWindow());
+            _playPauseItem = new ToolStripMenuItem("Start / Resume", null, (s, e) => _mainWindow?.TogglePlayPause());
+            _snoozeItem = new ToolStripMenuItem("Snooze", null, (s, e) => _mainWindow?.TriggerSnooze());
+            _breakNowItem = new ToolStripMenuItem("Break Now", null, (s, e) => _mainWindow?.TriggerBreakNow());
             _exitItem = new ToolStripMenuItem("Exit", null, (s, e) => ExitApplication());
 
             // Context Menu
             var contextMenu = new ContextMenuStrip();
             contextMenu.Items.Add(_showItem);
+            contextMenu.Items.Add(new ToolStripSeparator());
+            contextMenu.Items.Add(_playPauseItem);
+            contextMenu.Items.Add(_snoozeItem);
+            contextMenu.Items.Add(_breakNowItem);
             contextMenu.Items.Add(new ToolStripSeparator());
             contextMenu.Items.Add(_exitItem);
             
@@ -91,15 +99,55 @@ namespace twenty
         {
             if (_showItem != null)
             {
-                _showItem.Text = Services.LocaleHelper.GetString("tray_show") is var showText && !string.IsNullOrEmpty(showText) ? showText : "Show Dashboard";
+                string t = LocaleHelper.GetString("tray_show");
+                _showItem.Text = !string.IsNullOrEmpty(t) ? t : "Show Dashboard";
+            }
+            if (_playPauseItem != null)
+            {
+                bool active = _mainWindow?.Timer.TimerActive ?? false;
+                string key = active ? "tray_pause" : "tray_play";
+                string t = LocaleHelper.GetString(key);
+                _playPauseItem.Text = !string.IsNullOrEmpty(t) ? t : (active ? "Pause" : "Start / Resume");
+            }
+            if (_snoozeItem != null)
+            {
+                string t = LocaleHelper.GetString("tray_snooze");
+                _snoozeItem.Text = !string.IsNullOrEmpty(t) ? t : "Snooze";
+            }
+            if (_breakNowItem != null)
+            {
+                string t = LocaleHelper.GetString("tray_break_now");
+                _breakNowItem.Text = !string.IsNullOrEmpty(t) ? t : "Break Now";
             }
             if (_exitItem != null)
             {
-                _exitItem.Text = Services.LocaleHelper.GetString("tray_exit") is var exitText && !string.IsNullOrEmpty(exitText) ? exitText : "Exit";
+                string t = LocaleHelper.GetString("tray_exit");
+                _exitItem.Text = !string.IsNullOrEmpty(t) ? t : "Exit";
             }
-            if (_notifyIcon != null)
+        }
+
+        public void UpdateTrayTooltip(string timeStr, string statusText)
+        {
+            if (_notifyIcon == null) return;
+
+            string title = LocaleHelper.GetString("app_title");
+            if (string.IsNullOrEmpty(title)) title = "Gamer Health Break";
+
+            string tooltip = $"{title}: {timeStr} ({statusText})";
+            if (tooltip.Length > 63)
             {
-                _notifyIcon.Text = Services.LocaleHelper.GetString("app_title") is var titleText && !string.IsNullOrEmpty(titleText) ? titleText : "Gamer Health Break";
+                tooltip = tooltip.Substring(0, 63);
+            }
+
+            _notifyIcon.Text = tooltip;
+
+            // Also refresh play/pause item text if needed
+            if (_playPauseItem != null)
+            {
+                bool active = _mainWindow?.Timer.TimerActive ?? false;
+                string key = active ? "tray_pause" : "tray_play";
+                string t = LocaleHelper.GetString(key);
+                _playPauseItem.Text = !string.IsNullOrEmpty(t) ? t : (active ? "Pause" : "Start / Resume");
             }
         }
 

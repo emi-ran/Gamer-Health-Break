@@ -3,6 +3,10 @@
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
     <sys:String x:Key="app_title">Oyuncu Sağlık Molası</sys:String>
     <sys:String x:Key="tray_show">Paneli Göster</sys:String>
+    <sys:String x:Key="tray_play">Başlat / Devam Et</sys:String>
+    <sys:String x:Key="tray_pause">Duraklat</sys:String>
+    <sys:String x:Key="tray_snooze">Ertele</sys:String>
+    <sys:String x:Key="tray_break_now">Şimdi Mola Ver</sys:String>
     <sys:String x:Key="tray_exit">Çıkış</sys:String>
     <sys:String x:Key="close_warning_title">Oyuncu Sağlık Molası</sys:String>
     <sys:String x:Key="close_warning_message">Uygulama sistem tepsisine gizlendi. Tamamen kapatmak için simgeye sağ tıklayıp Çıkış seçeneğini kullanabilirsiniz.</sys:String>
@@ -21,18 +25,39 @@
     <sys:String x:Key="btn_settings">Ayarlar</sys:String>
     <sys:String x:Key="btn_back">Geri</sys:String>
 
+    <!-- Daily Stats -->
+    <sys:String x:Key="stats_title">BUGÜNKÜ AKTİVİTE</sys:String>
+    <sys:String x:Key="stats_completed_breaks">Mola Tamam</sys:String>
+    <sys:String x:Key="stats_snoozes">Ertelenen</sys:String>
+    <sys:String x:Key="stats_focused_time">Oyun Süresi</sys:String>
+
     <sys:String x:Key="settings_title">Ayarlar</sys:String>
     <sys:String x:Key="settings_play_duration">Oyun Süresi</sys:String>
     <sys:String x:Key="settings_break_duration">Mola Süresi</sys:String>
+    <sys:String x:Key="settings_overlay_enabled">Oyun İçi HUD</sys:String>
+    <sys:String x:Key="settings_overlay_position">HUD Konumu</sys:String>
     <sys:String x:Key="settings_prewarning">Sessiz Ön Uyarı</sys:String>
     <sys:String x:Key="settings_sound_enabled">Sesli Uyarı</sys:String>
+    <sys:String x:Key="settings_snooze_duration">Erteleme Süresi</sys:String>
+    <sys:String x:Key="settings_max_snoozes">Maks. Erteleme</sys:String>
+    <sys:String x:Key="settings_autostart">Windows ile Başlat</sys:String>
     <sys:String x:Key="settings_locale">Dil</sys:String>
 
     <sys:String x:Key="desc_play_duration">Molalar arasındaki oyun süresi.</sys:String>
     <sys:String x:Key="desc_break_duration">Sağlık molalarının uzunluğu.</sys:String>
+    <sys:String x:Key="desc_overlay_enabled">Ekranda tıklanabilir olmayan minimalist durum paneli göster.</sys:String>
+    <sys:String x:Key="desc_overlay_position">HUD katmanının gösterileceği ekran köşesi.</sys:String>
     <sys:String x:Key="desc_prewarning">Moladan 1 dakika önce sessiz uyarı göster.</sys:String>
-    <sys:String x:Key="desc_sound_enabled">Mola zamanı geldiğinde hafif bir zil sesi çal.</sys:String>
+    <sys:String x:Key="desc_sound_enabled">Mola zamanı geldiğinde hafif ve yumuşak bir melodi çal.</sys:String>
+    <sys:String x:Key="desc_snooze_duration">Ertelendiğinde beklenecek dakika.</sys:String>
+    <sys:String x:Key="desc_max_snoozes">Zorunlu moladan önceki en fazla erteleme sayısı.</sys:String>
+    <sys:String x:Key="desc_autostart">Bilgisayar açıldığında sistem tepsisinde otomatik başlat.</sys:String>
     <sys:String x:Key="desc_locale">Arayüz dilini değiştir.</sys:String>
+
+    <sys:String x:Key="pos_top_right">Sağ Üst</sys:String>
+    <sys:String x:Key="pos_top_left">Sol Üst</sys:String>
+    <sys:String x:Key="pos_bottom_right">Sağ Alt</sys:String>
+    <sys:String x:Key="pos_bottom_left">Sol Alt</sys:String>
 
     <sys:String x:Key="prewarning_alert">Mola 1 dakika içinde başlıyor!</sys:String>
     <sys:String x:Key="toast_title">Mola Zamanı!</sys:String>
@@ -55,7 +80,7 @@
     <sys:String x:Key="prompt_stand">🧍 Ayağa kalkın ve tüm vücudunuzu yukarı doğru esnetin.</sys:String>
     <sys:String x:Key="prompt_ankles">🦶 Ayak bileklerinizi dairesel hareketlerle döndürün.</sys:String>
 
-    <!-- Custom & Dynamic Durations -->
+    <!-- Durations -->
     <sys:String x:Key="duration_20m">20 Dk</sys:String>
     <sys:String x:Key="duration_25m">25 Dk</sys:String>
     <sys:String x:Key="duration_30m">30 Dk</sys:String>
@@ -65,6 +90,11 @@
     <sys:String x:Key="duration_20s">20 Sn</sys:String>
     <sys:String x:Key="duration_60s">60 Sn</sys:String>
     <sys:String x:Key="duration_180s">180 Sn</sys:String>
+
+    <sys:String x:Key="snooze_2m">2 Dk</sys:String>
+    <sys:String x:Key="snooze_3m">3 Dk</sys:String>
+    <sys:String x:Key="snooze_5m">5 Dk</sys:String>
+    <sys:String x:Key="snooze_10m">10 Dk</sys:String>
     
     <sys:String x:Key="custom_duration">Özel...</sys:String>
     <sys:String x:Key="custom_play_label">Özel Oyun Süresi</sys:String>

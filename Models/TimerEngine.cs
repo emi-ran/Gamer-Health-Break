@@ -25,6 +25,10 @@ namespace twenty.Models
         public event Action<int, int>? Tick;
         public event Action<TimerMode>? StateChanged;
         public event Action? BreakDue;
+        public event Action? BreakCompleted;
+        public event Action? BreakSkipped;
+        public event Action? BreakSnoozed;
+        public event Action<int>? FocusSecondElapsed;
 
         public TimerMode CurrentMode
         {
@@ -60,9 +64,11 @@ namespace twenty.Models
         public void UpdateSettings(AppSettings settings)
         {
             _settings = settings;
-            if (CurrentMode == TimerMode.Paused || CurrentMode == TimerMode.Play)
+            if (CurrentMode == TimerMode.Paused)
             {
-                Reset();
+                _totalPhaseSeconds = (int)(_settings.PlayDurationMinutes * 60);
+                _timeLeft = _totalPhaseSeconds;
+                Tick?.Invoke(_timeLeft, _totalPhaseSeconds);
             }
         }
 
@@ -114,6 +120,8 @@ namespace twenty.Models
             _timerActive = true;
             _timer.Start();
             CurrentMode = TimerMode.Snoozed;
+            BreakSnoozed?.Invoke();
+            Tick?.Invoke(_timeLeft, _totalPhaseSeconds);
         }
 
         public void StartBreak()
@@ -123,6 +131,7 @@ namespace twenty.Models
             _timerActive = true;
             _timer.Start();
             CurrentMode = TimerMode.Break;
+            Tick?.Invoke(_timeLeft, _totalPhaseSeconds);
         }
 
         public void SkipBreak()
@@ -133,6 +142,8 @@ namespace twenty.Models
             _timerActive = true;
             _timer.Start();
             CurrentMode = TimerMode.Play;
+            BreakSkipped?.Invoke();
+            Tick?.Invoke(_timeLeft, _totalPhaseSeconds);
         }
 
         public void DoneBreak()
@@ -143,11 +154,18 @@ namespace twenty.Models
             _timerActive = true;
             _timer.Start();
             CurrentMode = TimerMode.Play;
+            BreakCompleted?.Invoke();
+            Tick?.Invoke(_timeLeft, _totalPhaseSeconds);
         }
 
         private void OnTimerElapsed(object? sender, ElapsedEventArgs e)
         {
             if (!_timerActive) return;
+
+            if (CurrentMode == TimerMode.Play)
+            {
+                FocusSecondElapsed?.Invoke(1);
+            }
 
             if (_timeLeft <= 1)
             {
@@ -163,7 +181,7 @@ namespace twenty.Models
                 }
                 else if (CurrentMode == TimerMode.Break)
                 {
-                    SkipBreak();
+                    DoneBreak();
                 }
             }
             else

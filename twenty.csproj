@@ -14,6 +14,7 @@
     <Product>Gamer Health Break</Product>
     <Description>Modern Windows health assistant for gamers.</Description>
     <Copyright>Copyright © 2026 Emirhan Cetinkaya</Copyright>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**</DefaultItemExcludes>
   </PropertyGroup>
 
 </Project>

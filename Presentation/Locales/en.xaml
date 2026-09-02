@@ -3,6 +3,10 @@
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
     <sys:String x:Key="app_title">Gamer Health Break</sys:String>
     <sys:String x:Key="tray_show">Show Dashboard</sys:String>
+    <sys:String x:Key="tray_play">Start / Resume</sys:String>
+    <sys:String x:Key="tray_pause">Pause</sys:String>
+    <sys:String x:Key="tray_snooze">Snooze</sys:String>
+    <sys:String x:Key="tray_break_now">Break Now</sys:String>
     <sys:String x:Key="tray_exit">Exit</sys:String>
     <sys:String x:Key="close_warning_title">Gamer Health Break</sys:String>
     <sys:String x:Key="close_warning_message">The application has been minimized to the system tray. Right-click the tray icon to exit.</sys:String>
@@ -21,18 +25,39 @@
     <sys:String x:Key="btn_settings">Settings</sys:String>
     <sys:String x:Key="btn_back">Back</sys:String>
 
+    <!-- Daily Stats -->
+    <sys:String x:Key="stats_title">TODAY'S ACTIVITY</sys:String>
+    <sys:String x:Key="stats_completed_breaks">Breaks Done</sys:String>
+    <sys:String x:Key="stats_snoozes">Snoozed</sys:String>
+    <sys:String x:Key="stats_focused_time">Game Time</sys:String>
+
     <sys:String x:Key="settings_title">Settings</sys:String>
     <sys:String x:Key="settings_play_duration">Play Duration</sys:String>
     <sys:String x:Key="settings_break_duration">Break Duration</sys:String>
+    <sys:String x:Key="settings_overlay_enabled">HUD Overlay</sys:String>
+    <sys:String x:Key="settings_overlay_position">HUD Position</sys:String>
     <sys:String x:Key="settings_prewarning">Quiet Pre-warning</sys:String>
     <sys:String x:Key="settings_sound_enabled">Sound Chime</sys:String>
+    <sys:String x:Key="settings_snooze_duration">Snooze Duration</sys:String>
+    <sys:String x:Key="settings_max_snoozes">Max Snoozes</sys:String>
+    <sys:String x:Key="settings_autostart">Start with Windows</sys:String>
     <sys:String x:Key="settings_locale">Language</sys:String>
 
     <sys:String x:Key="desc_play_duration">Interval between breaks.</sys:String>
     <sys:String x:Key="desc_break_duration">Duration of health breaks.</sys:String>
+    <sys:String x:Key="desc_overlay_enabled">Display non-intrusive click-through HUD overlay.</sys:String>
+    <sys:String x:Key="desc_overlay_position">Screen corner for HUD overlay placement.</sys:String>
     <sys:String x:Key="desc_prewarning">Show quiet banner 1 minute before break.</sys:String>
-    <sys:String x:Key="desc_sound_enabled">Play soft chime sound when break is due.</sys:String>
+    <sys:String x:Key="desc_sound_enabled">Play gentle soft chime when break is due.</sys:String>
+    <sys:String x:Key="desc_snooze_duration">Minutes to delay timer on snooze.</sys:String>
+    <sys:String x:Key="desc_max_snoozes">Maximum snooze count before break is mandatory.</sys:String>
+    <sys:String x:Key="desc_autostart">Start minimized to system tray on Windows boot.</sys:String>
     <sys:String x:Key="desc_locale">Switch UI language.</sys:String>
+
+    <sys:String x:Key="pos_top_right">Top Right</sys:String>
+    <sys:String x:Key="pos_top_left">Top Left</sys:String>
+    <sys:String x:Key="pos_bottom_right">Bottom Right</sys:String>
+    <sys:String x:Key="pos_bottom_left">Bottom Left</sys:String>
 
     <sys:String x:Key="prewarning_alert">Break starting in 1 minute!</sys:String>
     <sys:String x:Key="toast_title">Break Due!</sys:String>
@@ -55,7 +80,7 @@
     <sys:String x:Key="prompt_stand">🧍 Stand up and stretch your entire body upwards.</sys:String>
     <sys:String x:Key="prompt_ankles">🦶 Rotate your ankles in circular movements.</sys:String>
 
-    <!-- Custom & Dynamic Durations -->
+    <!-- Durations -->
     <sys:String x:Key="duration_20m">20 Min</sys:String>
     <sys:String x:Key="duration_25m">25 Min</sys:String>
     <sys:String x:Key="duration_30m">30 Min</sys:String>
@@ -65,6 +90,11 @@
     <sys:String x:Key="duration_20s">20 Sec</sys:String>
     <sys:String x:Key="duration_60s">60 Sec</sys:String>
     <sys:String x:Key="duration_180s">180 Sec</sys:String>
+
+    <sys:String x:Key="snooze_2m">2 Min</sys:String>
+    <sys:String x:Key="snooze_3m">3 Min</sys:String>
+    <sys:String x:Key="snooze_5m">5 Min</sys:String>
+    <sys:String x:Key="snooze_10m">10 Min</sys:String>
     
     <sys:String x:Key="custom_duration">Custom...</sys:String>
     <sys:String x:Key="custom_play_label">Custom Play Time</sys:String>

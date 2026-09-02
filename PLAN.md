@@ -191,13 +191,18 @@ No account system, cloud sync, analytics, or remote backend in MVP.
 
 C# WPF implementation path:
 
-- [ ] Create WPF project structure (`dotnet new wpf`) and project scaffold
-- [ ] Implement central settings model and JSON local storage persistence
-- [ ] Develop background timer engine (play, snooze, break states)
-- [ ] Design main settings & dashboard WPF window (modern dark mode gaming style)
-- [ ] Build transparent, borderless click-through overlay window
-- [ ] Implement mouse position polling for overlay hover-fade detection (similar to Thermal)
-- [ ] Set up system tray integration (notify icon, double-click restore, context menu)
-- [ ] Implement sound chiming and native Windows toast notifications
-- [ ] Verify functionality, memory usage, and compile production package
+- [x] Create WPF project structure (`dotnet new wpf`) and project scaffold
+- [x] Implement central settings model and JSON local storage persistence
+- [x] Develop background timer engine (play, snooze, break states, lifecycle events)
+- [x] Design main settings & dashboard WPF window (modern dark mode gaming style)
+- [x] Build transparent, borderless click-through overlay window with 4-corner positioning
+- [x] Implement mouse position polling for overlay hover-fade detection (auto-fade on proximity)
+- [x] Set up system tray integration (notify icon, double-click restore, context menu with quick actions, live tooltip)
+- [x] Implement gentle synthesized sound chiming and native Windows toast notifications
+- [x] Implement daily activity stats tracking (completed breaks, snoozes, focused play time)
+- [x] Add snooze duration and max snooze limits configuration
+- [x] Add optional Start with Windows integration
+- [x] Automated unit test suite covering timer transitions, stats, and settings persistence
+- [x] Verify functionality, zero-warning compilation, and test execution
+
 

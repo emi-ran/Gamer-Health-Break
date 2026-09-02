@@ -6,6 +6,9 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using Color = System.Windows.Media.Color;
+using ColorConverter = System.Windows.Media.ColorConverter;
+using Brushes = System.Windows.Media.Brushes;
 
 namespace twenty.Presentation
 {
@@ -23,14 +26,12 @@ namespace twenty.Presentation
 
         private readonly DispatcherTimer _mouseCheckTimer;
         private bool _isMouseOver;
-        private bool _isFadedIn;
+        private bool _isFadedIn = true;
+        private string _overlayPosition = "TopRight";
 
         public OverlayWindow()
         {
             InitializeComponent();
-            PositionWindow();
-
-            _isFadedIn = true; // Starts at 0.85 opacity
 
             _mouseCheckTimer = new DispatcherTimer
             {
@@ -49,17 +50,47 @@ namespace twenty.Presentation
             IntPtr hwnd = helper.Handle;
             int extendedStyle = GetWindowLong(hwnd, GWL_EXSTYLE);
             SetWindowLong(hwnd, GWL_EXSTYLE, extendedStyle | WS_EX_TRANSPARENT | WS_EX_LAYERED);
+
+            PositionWindow();
+        }
+
+        public void SetOverlayPosition(string position)
+        {
+            _overlayPosition = position;
+            PositionWindow();
         }
 
         private void PositionWindow()
         {
             double workAreaWidth = SystemParameters.WorkArea.Width;
-            this.Left = workAreaWidth - this.Width - 15;
-            this.Top = 15;
+            double workAreaHeight = SystemParameters.WorkArea.Height;
+            double margin = 16;
+
+            switch (_overlayPosition)
+            {
+                case "TopLeft":
+                    this.Left = margin;
+                    this.Top = margin;
+                    break;
+                case "BottomLeft":
+                    this.Left = margin;
+                    this.Top = Math.Max(0, workAreaHeight - this.Height - margin);
+                    break;
+                case "BottomRight":
+                    this.Left = Math.Max(0, workAreaWidth - this.Width - margin);
+                    this.Top = Math.Max(0, workAreaHeight - this.Height - margin);
+                    break;
+                case "TopRight":
+                default:
+                    this.Left = Math.Max(0, workAreaWidth - this.Width - margin);
+                    this.Top = margin;
+                    break;
+            }
         }
 
-        public void Update(string time, string status, string prompt, bool isRed)
+        public void Update(string time, string status, string prompt, bool isRed, string position)
         {
+            _overlayPosition = position;
             TimeText.Text = time;
             StatusText.Text = status;
 
@@ -83,26 +114,30 @@ namespace twenty.Presentation
 
             if (isRed)
             {
-                var redBrush = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#EF4444"));
+                var redBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#EF4444"));
                 TimeText.Foreground = redBrush;
                 StatusText.Foreground = redBrush;
-                MainBorder.BorderBrush = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#80EF4444"));
-                MainShadow.Color = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#EF4444");
+                MainBorder.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#80EF4444"));
+                MainShadow.Color = (Color)ColorConverter.ConvertFromString("#EF4444");
             }
             else
             {
-                TimeText.Foreground = System.Windows.Media.Brushes.White;
-                StatusText.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#80FFFFFF"));
-                MainBorder.BorderBrush = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#8000F0FF"));
-                MainShadow.Color = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#00F0FF");
+                TimeText.Foreground = Brushes.White;
+                StatusText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#80FFFFFF"));
+                MainBorder.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#8000F0FF"));
+                MainShadow.Color = (Color)ColorConverter.ConvertFromString("#00F0FF");
             }
         }
 
         private void OnMouseCheckTick(object? sender, EventArgs e)
         {
+            if (this.Visibility != Visibility.Visible) return;
+
             var mousePos = System.Windows.Forms.Cursor.Position;
 
-            double scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+            var source = PresentationSource.FromVisual(this);
+            double scale = source?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
+
             double overlayLeft = this.Left * scale;
             double overlayTop = this.Top * scale;
             double overlayWidth = this.Width * scale;
@@ -120,11 +155,11 @@ namespace twenty.Presentation
                 _isMouseOver = isCurrentlyOver;
                 if (_isMouseOver)
                 {
-                    FadeOut(); // Fade out when mouse is over
+                    FadeOut();
                 }
                 else
                 {
-                    FadeIn(); // Fade in when mouse is away
+                    FadeIn();
                 }
             }
         }

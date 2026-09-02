@@ -7,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using twenty.Models;
 using twenty.Services;
+using Application = System.Windows.Application;
 
 namespace twenty
 {
@@ -14,6 +15,7 @@ namespace twenty
     {
         private AppSettings _settings;
         private readonly TimerEngine _timer;
+        private readonly StatsService _statsService;
         private Presentation.OverlayWindow? _overlayWindow;
         private bool _isSettingsLoading = true;
 
@@ -33,6 +35,8 @@ namespace twenty
         };
         private string _currentPromptKey = "prompt_posture";
 
+        public TimerEngine Timer => _timer;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -40,32 +44,81 @@ namespace twenty
             // Load settings
             _settings = SettingsManager.LoadSettings();
 
+            // Initialize stats service
+            _statsService = new StatsService();
+            _statsService.StatsUpdated += OnStatsUpdated;
+
             // Initialize timer engine
             _timer = new TimerEngine(_settings);
             _timer.Tick += OnTimerTick;
             _timer.StateChanged += OnTimerStateChanged;
             _timer.BreakDue += OnTimerBreakDue;
+            _timer.BreakCompleted += OnBreakCompleted;
+            _timer.BreakSnoozed += OnBreakSnoozed;
+            _timer.FocusSecondElapsed += OnFocusSecondElapsed;
 
             // Load UI strings & selections
             LoadSettingsIntoUI();
             LocaleHelper.SwitchLocale(_settings.Locale);
             UpdateUIStrings();
 
-            // Initialize tick display
+            // Initialize tick & stats display
             UpdateTickDisplay(_timer.TimeLeft, _timer.TotalPhaseSeconds);
             UpdateTimerStatusText(_timer.CurrentMode);
+            UpdateStatsDisplay(_statsService.CurrentStats);
 
             _isSettingsLoading = false;
         }
+
+        private void OnStatsUpdated(DailyStats stats)
+        {
+            Dispatcher.Invoke(() =>
+            {
+                UpdateStatsDisplay(stats);
+            });
+        }
+
+        private void UpdateStatsDisplay(DailyStats stats)
+        {
+            TxtStatBreaks.Text = stats.CompletedBreaks.ToString();
+            TxtStatSnoozes.Text = stats.SnoozedBreaks.ToString();
+
+            int totalMinutes = stats.TotalFocusedSeconds / 60;
+            if (totalMinutes < 60)
+            {
+                TxtStatFocusTime.Text = $"{totalMinutes}m";
+            }
+            else
+            {
+                int hours = totalMinutes / 60;
+                int mins = totalMinutes % 60;
+                TxtStatFocusTime.Text = $"{hours}h {mins}m";
+            }
+        }
+
+        private void OnBreakCompleted()
+        {
+            _statsService.RecordBreakCompleted();
+        }
+
+        private void OnBreakSnoozed()
+        {
+            _statsService.RecordBreakSnoozed();
+        }
+
+        private void OnFocusSecondElapsed(int seconds)
+        {
+            _statsService.AddFocusedSeconds(seconds);
+        }
+
         private void UpdateUIStrings()
         {
-            // Force WPF to reload bound dynamic resource translations
-            // In our case we load merged dictionary, so we just trigger status text refresh
             UpdateTimerStatusText(_timer.CurrentMode);
             if (BreakPromptBorder.Visibility == Visibility.Visible)
             {
                 BreakPromptText.Text = $"{LocaleHelper.GetString("label_additional_tip")} {LocaleHelper.GetString(_currentPromptKey)}";
             }
+            UpdateStatsDisplay(_statsService.CurrentStats);
         }
 
         private void OnTimerTick(int timeLeft, int totalPhaseSeconds)
@@ -84,8 +137,15 @@ namespace twenty
             string timeStr = $"{mins:D2}:{secs:D2}";
             TimeDisplay.Text = timeStr;
 
-            // Update Progress Ring
-            double circumference = 565.4;
+            // Update System Tray Tooltip
+            if (Application.Current is App app)
+            {
+                string statusText = LocaleHelper.GetString(GetStatusLocaleKey(_timer.CurrentMode));
+                app.UpdateTrayTooltip(timeStr, statusText);
+            }
+
+            // Update Progress Ring (circumference for radius 85 is ~534.07)
+            double circumference = 534.07;
             double progressRatio = totalPhaseSeconds > 0 ? (double)timeLeft / totalPhaseSeconds : 0;
             ProgressRing.StrokeDashOffset = circumference - (circumference * progressRatio);
 
@@ -104,12 +164,13 @@ namespace twenty
             bool isWaitingForAction = (_timer.CurrentMode == TimerMode.Play || _timer.CurrentMode == TimerMode.Snoozed) && timeLeft == 0 && !_timer.TimerActive;
             bool isBreakMode = _timer.CurrentMode == TimerMode.Break;
 
-            if (isLast10Secs || isWaitingForAction || isBreakMode)
+            bool shouldShowOverlay = _settings.OverlayEnabled && (isLast10Secs || isWaitingForAction || isBreakMode);
+
+            if (shouldShowOverlay)
             {
                 if (_overlayWindow == null)
                 {
                     _overlayWindow = new Presentation.OverlayWindow();
-                    _overlayWindow.Show();
                 }
 
                 string statusStr = isBreakMode ? LocaleHelper.GetString("status_break") : 
@@ -117,14 +178,18 @@ namespace twenty
                 string promptStr = isBreakMode ? $"{LocaleHelper.GetString("main_prompt")} | {LocaleHelper.GetString(_currentPromptKey)}" : string.Empty;
                 bool isRed = isWaitingForAction;
 
-                _overlayWindow.Update(timeStr, statusStr, promptStr, isRed);
+                _overlayWindow.Update(timeStr, statusStr, promptStr, isRed, _settings.OverlayPosition);
+                
+                if (_overlayWindow.Visibility != Visibility.Visible)
+                {
+                    _overlayWindow.Show();
+                }
             }
             else
             {
-                if (_overlayWindow != null)
+                if (_overlayWindow != null && _overlayWindow.Visibility == Visibility.Visible)
                 {
-                    _overlayWindow.Close();
-                    _overlayWindow = null;
+                    _overlayWindow.Hide();
                 }
             }
         }
@@ -139,13 +204,11 @@ namespace twenty
                 // Handle Overlay & sound triggers based on state
                 if (mode == TimerMode.Break)
                 {
-                    // Pick a random health prompt
                     var rand = new Random();
                     _currentPromptKey = _prompts[rand.Next(_prompts.Length)];
                     
                     BreakPromptBorder.Visibility = Visibility.Visible;
                     BreakPromptText.Text = $"{LocaleHelper.GetString("label_additional_tip")} {LocaleHelper.GetString(_currentPromptKey)}";
-
                 }
                 else
                 {
@@ -171,7 +234,7 @@ namespace twenty
                 GamerToast.Visibility = Visibility.Visible;
 
                 // Send native OS notification (Balloon Tip)
-                var app = System.Windows.Application.Current as App;
+                var app = Application.Current as App;
                 app?.ShowNotification(
                     LocaleHelper.GetString("toast_title"),
                     LocaleHelper.GetString("toast_desc")
@@ -237,7 +300,6 @@ namespace twenty
             }
             catch
             {
-                // Fallback in case of conversion failure
             }
         }
 
@@ -274,6 +336,50 @@ namespace twenty
                 BtnPlayPause.Content = _timer.TimerActive ? LocaleHelper.GetString("btn_pause") : 
                     (mode == TimerMode.Paused ? LocaleHelper.GetString("btn_start") : LocaleHelper.GetString("btn_resume"));
             }
+        }
+
+        public void TogglePlayPause()
+        {
+            Dispatcher.Invoke(() =>
+            {
+                if (_timer.TimerActive)
+                {
+                    _timer.Pause();
+                }
+                else
+                {
+                    _timer.Start();
+                }
+                UpdateControlButtons(_timer.CurrentMode);
+            });
+        }
+
+        public void TriggerSnooze()
+        {
+            Dispatcher.Invoke(() =>
+            {
+                _timer.Snooze();
+                GamerToast.Visibility = Visibility.Collapsed;
+            });
+        }
+
+        public void TriggerBreakNow()
+        {
+            Dispatcher.Invoke(() =>
+            {
+                _timer.StartBreak();
+                GamerToast.Visibility = Visibility.Collapsed;
+            });
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            if (_overlayWindow != null)
+            {
+                _overlayWindow.Close();
+                _overlayWindow = null;
+            }
+            base.OnClosed(e);
         }
     }
 }

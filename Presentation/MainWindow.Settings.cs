@@ -3,6 +3,9 @@ using System.Windows;
 using System.Windows.Controls;
 using twenty.Models;
 using twenty.Services;
+using Application = System.Windows.Application;
+using ComboBox = System.Windows.Controls.ComboBox;
+using ComboBoxItem = System.Windows.Controls.ComboBoxItem;
 
 namespace twenty
 {
@@ -15,7 +18,7 @@ namespace twenty
             // Load Play Duration
             double playMins = _settings.PlayDurationMinutes;
             bool playMatched = false;
-            foreach (System.Windows.Controls.ComboBoxItem item in ComboPlayDuration.Items)
+            foreach (ComboBoxItem item in ComboPlayDuration.Items)
             {
                 if (item.Tag?.ToString() != "custom" && 
                     double.TryParse(item.Tag?.ToString(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double val) &&
@@ -31,8 +34,7 @@ namespace twenty
 
             if (!playMatched)
             {
-                // Select custom
-                foreach (System.Windows.Controls.ComboBoxItem item in ComboPlayDuration.Items)
+                foreach (ComboBoxItem item in ComboPlayDuration.Items)
                 {
                     if (item.Tag?.ToString() == "custom")
                     {
@@ -51,7 +53,7 @@ namespace twenty
             // Load Break Duration
             int breakSecs = _settings.BreakDurationSeconds;
             bool breakMatched = false;
-            foreach (System.Windows.Controls.ComboBoxItem item in ComboBreakDuration.Items)
+            foreach (ComboBoxItem item in ComboBreakDuration.Items)
             {
                 if (item.Tag?.ToString() != "custom" && 
                     int.TryParse(item.Tag?.ToString(), out int val) &&
@@ -67,7 +69,7 @@ namespace twenty
 
             if (!breakMatched)
             {
-                foreach (System.Windows.Controls.ComboBoxItem item in ComboBreakDuration.Items)
+                foreach (ComboBoxItem item in ComboBreakDuration.Items)
                 {
                     if (item.Tag?.ToString() == "custom")
                     {
@@ -81,16 +83,21 @@ namespace twenty
                 }
             }
 
-            SetComboBoxSelectedTag(ComboLocale, _settings.Locale);
+            CheckOverlayEnabled.IsChecked = _settings.OverlayEnabled;
+            SetComboBoxSelectedTag(ComboOverlayPosition, _settings.OverlayPosition);
+            SetComboBoxSelectedTag(ComboSnoozeDuration, _settings.SnoozeDurationMinutes.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture));
+            SetComboBoxSelectedTag(ComboMaxSnoozes, _settings.MaxSnoozes.ToString());
             CheckPrewarning.IsChecked = _settings.PrewarningEnabled;
             CheckSoundEnabled.IsChecked = _settings.SoundEnabled;
+            CheckAutoStart.IsChecked = _settings.AutoStartWithWindows;
+            SetComboBoxSelectedTag(ComboLocale, _settings.Locale);
 
             _isSettingsLoading = false;
         }
 
-        private void SetComboBoxSelectedTag(System.Windows.Controls.ComboBox comboBox, string tagValue)
+        private void SetComboBoxSelectedTag(ComboBox comboBox, string tagValue)
         {
-            foreach (System.Windows.Controls.ComboBoxItem item in comboBox.Items)
+            foreach (ComboBoxItem item in comboBox.Items)
             {
                 if (item.Tag?.ToString() == tagValue || 
                     (tagValue.StartsWith("0.166") && item.Tag?.ToString() == "0.1667") ||
@@ -107,7 +114,7 @@ namespace twenty
             if (_isSettingsLoading) return;
 
             // Gather settings values from UI
-            if (ComboPlayDuration.SelectedItem is System.Windows.Controls.ComboBoxItem playItem)
+            if (ComboPlayDuration.SelectedItem is ComboBoxItem playItem)
             {
                 string tagVal = playItem.Tag?.ToString() ?? string.Empty;
                 if (tagVal == "custom")
@@ -147,13 +154,42 @@ namespace twenty
                 }
             }
 
-            if (ComboLocale.SelectedItem is ComboBoxItem localeItem && localeItem.Tag != null)
+            _settings.OverlayEnabled = CheckOverlayEnabled.IsChecked ?? true;
+            if (ComboOverlayPosition.SelectedItem is ComboBoxItem posItem && posItem.Tag != null)
             {
-                _settings.Locale = localeItem.Tag.ToString()!;
+                _settings.OverlayPosition = posItem.Tag.ToString()!;
+            }
+
+            if (ComboSnoozeDuration.SelectedItem is ComboBoxItem snoozeItem && snoozeItem.Tag != null)
+            {
+                if (double.TryParse(snoozeItem.Tag.ToString(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double sMins))
+                {
+                    _settings.SnoozeDurationMinutes = sMins;
+                }
+            }
+
+            if (ComboMaxSnoozes.SelectedItem is ComboBoxItem maxSnoozeItem && maxSnoozeItem.Tag != null)
+            {
+                if (int.TryParse(maxSnoozeItem.Tag.ToString(), out int maxS))
+                {
+                    _settings.MaxSnoozes = maxS;
+                }
             }
 
             _settings.PrewarningEnabled = CheckPrewarning.IsChecked ?? true;
             _settings.SoundEnabled = CheckSoundEnabled.IsChecked ?? true;
+
+            bool autoStart = CheckAutoStart.IsChecked ?? false;
+            if (_settings.AutoStartWithWindows != autoStart)
+            {
+                _settings.AutoStartWithWindows = autoStart;
+                AutoStartHelper.SetAutoStart(autoStart);
+            }
+
+            if (ComboLocale.SelectedItem is ComboBoxItem localeItem && localeItem.Tag != null)
+            {
+                _settings.Locale = localeItem.Tag.ToString()!;
+            }
 
             // Save and sync settings
             SettingsManager.SaveSettings(_settings);
@@ -161,10 +197,21 @@ namespace twenty
             
             LocaleHelper.SwitchLocale(_settings.Locale);
             UpdateUIStrings();
-            if (System.Windows.Application.Current is App app)
+            if (Application.Current is App app)
             {
                 app.UpdateTrayMenuLocale();
             }
+
+            // Handle Overlay Visibility and Position changes
+            if (!_settings.OverlayEnabled && _overlayWindow != null)
+            {
+                _overlayWindow.Hide();
+            }
+            else if (_settings.OverlayEnabled && _overlayWindow != null)
+            {
+                _overlayWindow.SetOverlayPosition(_settings.OverlayPosition);
+            }
+
             UpdateTickDisplay(_timer.TimeLeft, _timer.TotalPhaseSeconds);
         }
 
@@ -188,16 +235,13 @@ namespace twenty
             SettingsChanged(null!, null!);
         }
 
-        private void CustomPlayDuration_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs? e)
+        private void CustomPlayDuration_TextChanged(object sender, TextChangedEventArgs? e)
         {
             if (_isSettingsLoading) return;
             if (PanelCustomPlay == null || !PanelCustomPlay.IsVisible) return;
 
-            double mins = 0;
-            double secs = 0;
-
-            double.TryParse(TxtCustomPlayMin.Text, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out mins);
-            double.TryParse(TxtCustomPlaySec.Text, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out secs);
+            double.TryParse(TxtCustomPlayMin.Text, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double mins);
+            double.TryParse(TxtCustomPlaySec.Text, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double secs);
 
             double totalMins = mins + (secs / 60.0);
             if (totalMins > 0)
@@ -209,16 +253,13 @@ namespace twenty
             }
         }
 
-        private void CustomBreakDuration_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs? e)
+        private void CustomBreakDuration_TextChanged(object sender, TextChangedEventArgs? e)
         {
             if (_isSettingsLoading) return;
             if (PanelCustomBreak == null || !PanelCustomBreak.IsVisible) return;
 
-            int mins = 0;
-            int secs = 0;
-
-            int.TryParse(TxtCustomBreakMin.Text, out mins);
-            int.TryParse(TxtCustomBreakSec.Text, out secs);
+            int.TryParse(TxtCustomBreakMin.Text, out int mins);
+            int.TryParse(TxtCustomBreakSec.Text, out int secs);
 
             int totalSecs = (mins * 60) + secs;
             if (totalSecs > 0)
